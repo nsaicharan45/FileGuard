@@ -109,3 +109,7 @@ metadata and optional original text.
 - Web Workers for expensive computations
 - Automated testing
 - Digitally signed snapshots
+
+## Live Demo
+
+[Try FileGuard](https://nsaicharan45.github.io/FileGuard/)
