@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FileGuard</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="app-header">
+        <div>
+          <h1>FileGuard</h1>
+          <p>Local File Integrity Checker</p>
+        </div>
+
+        <span class="privacy-badge">Local Processing</span>
+      </header>
+
+      <div class="workspace-grid">
+        <section class="panel">
+          <h2>Create Snapshot</h2>
+
+          <div class="upload-box" id="dropZone">
+            <h2>Drag and drop your files here</h2>
+            <p>Or browse files from your device.</p>
+
+            <input
+              type="file"
+              id="fileInput"
+              aria-label="Select files"
+              multiple
+              disabled
+            />
+
+            <p>Your files never leave your device during processing.</p>
+
+            <p id="processing" class="hide" role="status">
+              Processing files...
+            </p>
+
+            <div id="aboutfiles" aria-live="polite"></div>
+          </div>
+
+          <h2>Selected Files</h2>
+
+          <ul id="fileList"></ul>
+
+          <div id="btns">
+            <div class="clear hide form-field">
+              <label class="checkbox-label">
+                <input type="checkbox" id="storeText" />
+                Store text contents for line-by-line comparison
+              </label>
+
+              <p class="text-storage-note">
+                Eligible text contents will be saved locally and included in
+                exported snapshots.
+              </p>
+
+              <label for="snapshotName">Snapshot Name</label>
+
+              <input
+                type="text"
+                id="snapshotName"
+                placeholder="Enter snapshot name"
+                maxlength="100"
+              />
+            </div>
+
+            <div class="clear hide">
+              <button id="clearbtn">Clear</button>
+            </div>
+
+            <div class="clear hide">
+              <button id="snapshotBtn" disabled>Create Snapshot</button>
+            </div>
+          </div>
+        </section>
+
+        <div class="right-column">
+          <section class="import-box">
+            <h2>Import Snapshot</h2>
+
+            <p>Restore a previously exported FileGuard snapshot.</p>
+
+            <input
+              type="file"
+              id="importInput"
+              aria-label="Import JSON snapshot"
+              accept=".json,application/json"
+              disabled
+            />
+          </section>
+
+          <section class="panel">
+            <h2>Saved Snapshots</h2>
+
+            <div id="savedSnapshots" aria-live="polite"></div>
+            <div id="snapshotList"></div>
+          </section>
+        </div>
+      </div>
+
+      <section id="verificationResults" class="hide"></section>
+
+      <footer class="app-footer">
+        FileGuard · Local File Integrity Checker
+      </footer>
+    </main>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
