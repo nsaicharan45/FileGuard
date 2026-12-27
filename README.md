@@ -13,8 +13,6 @@ locally in the browser without requiring a backend.
 
 ## Screenshot
 
-## Screenshot
-
 ![FileGuard Dashboard](assets/fileguard-preview.png)
 
 ## Features
